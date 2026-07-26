@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Palak Mehta — Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── CSS VARIABLES: ROSE GOLD THEME ─────────── */
+:root {
+  --warm-white: #fdf6f0;
+  --bg-soft:    #f9ede4;
+  --ink:        #3b1f14;
+  --ink-soft:   #6b3a28;
+  --muted:      #b07a60;
+  --accent:     #c8965a;
+  --accent-mid: #a87440;
+  --accent-soft:#f2d8c0;
+  --border:     #ddb894;
+  --gold:       #c8965a;
+  --gold-light: #e8bf8f;
+  --rose:       #f0d0bc;
+  --ease:       cubic-bezier(0.22,1,0.36,1);
+  --hero-fade:  0;
+}
+
+/* ─── RESET ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--warm-white);
+  color:var(--ink);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+
+/* ─── TYPOGRAPHY HELPERS ─────────────────────── */
+.dm-mono{font-family:'DM Mono',monospace;}
+.cormorant{font-family:'Cormorant Garamond',serif;}
+.playfair{font-family:'Playfair Display',serif;}
+em,i{color:var(--accent);font-style:italic;}
+
+/* ─── REVEAL ANIMATION ────────────────────────── */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal:nth-child(1){transition-delay:0s;}
+.reveal:nth-child(2){transition-delay:0.08s;}
+.reveal:nth-child(3){transition-delay:0.16s;}
+.reveal:nth-child(4){transition-delay:0.24s;}
+.reveal:nth-child(5){transition-delay:0.32s;}
+
+/* ─── MODAL POP ──────────────────────────────── */
+@keyframes modalPop{
+  from{transform:scale(0.92);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* ─── NAVIGATION ──────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  background:linear-gradient(to bottom, rgba(40,12,4,0.78) 0%, transparent 100%);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  animation:navFade 1.2s var(--ease) 0.4s forwards;
+}
+@keyframes navFade{to{opacity:1;}}
+.nav-logo{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(255,235,210,0.92);
+}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:rgba(255,225,195,0.78);
+  transition:color 0.3s var(--ease);
+}
+.nav-links a:hover{color:var(--gold-light);}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:4px;
+}
+.hamburger span{
+  display:block;width:22px;height:1.5px;
+  background:rgba(255,225,195,0.85);
+  transition:all 0.3s var(--ease);
+}
+.drawer{
+  display:none;
+  position:fixed;top:0;right:0;bottom:0;width:260px;
+  background:var(--ink);z-index:1100;
+  flex-direction:column;padding:80px 40px 40px;gap:28px;
+  transform:translateX(100%);transition:transform 0.45s var(--ease);animation:none;
+}
+.drawer.open{transform:translateX(0);}
+.drawer a{
+  font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;
+  text-transform:uppercase;color:rgba(255,220,190,0.75);transition:color 0.3s var(--ease);
+}
+.drawer a:hover{color:var(--gold-light);}
+.drawer-close{
+  position:absolute;top:24px;right:28px;background:none;border:none;
+  color:rgba(255,210,180,0.6);font-size:20px;cursor:pointer;
+}
+.drawer-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);
+  z-index:1050;opacity:0;transition:opacity 0.3s;
+}
+.drawer-overlay.show{opacity:1;}
+
+/* ─── HERO ───────────────────────────────────── */
+#hero{
+  position:relative;width:100%;height:100vh;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(28,10,4,0.42);z-index:2;pointer-events:none;
+}
+#hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:55%;
+  z-index:4;pointer-events:none;
+  background:linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(253,246,240,0.18) 30%,
+    rgba(253,246,240,0.62) 60%,
+    rgba(253,246,240,0.92) 82%,
+    #fdf6f0 100%
+  );
+  opacity:var(--hero-fade);transition:none;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('hero.jpg') center bottom/cover no-repeat;z-index:0;
+}
+.hero-content{
+  position:relative;z-index:5;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.hero-hi{
+  font-family:'DM Mono',monospace;
+  font-size:clamp(12px,1.5vw,15px);
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,230,200,0.82);opacity:0;
+  animation:fadeUp 0.9s var(--ease) 0.7s forwards;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;
+  font-size:clamp(110px,17vw,218px);color:#fff;line-height:0.88;
+  text-shadow:0 8px 60px rgba(40,12,4,0.6), 0 2px 12px rgba(40,12,4,0.45);
+  opacity:0;animation:fadeUp 1.1s var(--ease) 0.9s forwards;
+}
+.hero-sub{
+  font-family:'DM Mono',monospace;font-size:clamp(11px,1.5vw,15px);
+  letter-spacing:0.16em;color:rgba(255,225,195,0.85);text-transform:uppercase;
+  opacity:0;animation:fadeUp 0.9s var(--ease) 1.1s forwards;
+}
+.hero-ctas{
+  display:flex;align-items:center;gap:28px;margin-top:10px;
+  opacity:0;animation:fadeUp 0.9s var(--ease) 1.3s forwards;
+}
+.btn-filled{
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.16em;
+  text-transform:uppercase;color:#fff;background:rgba(59,31,20,0.85);
+  border:1px solid var(--gold);padding:12px 28px;cursor:pointer;
+  transition:background 0.3s var(--ease),border-color 0.3s var(--ease);
+}
+.btn-filled:hover{background:var(--accent-mid);border-color:var(--gold-light);}
+.btn-ghost{
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.16em;
+  text-transform:uppercase;color:rgba(255,225,195,0.88);
+  border-bottom:1px solid rgba(200,150,90,0.55);padding-bottom:2px;
+  transition:color 0.3s var(--ease),border-color 0.3s var(--ease);
+}
+.btn-ghost:hover{color:var(--gold-light);border-color:var(--gold-light);}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ─── HERO PARALLAX COLUMNS ─────────────────── */
+.hero-col{
+  position:absolute;z-index:3;display:flex;flex-direction:column;
+  gap:12px;pointer-events:none;will-change:transform;
+}
+.hero-frame{
+  background:var(--ink);padding:5px 5px 30px;
+  box-shadow:0 12px 48px rgba(40,12,4,0.55), 0 4px 16px rgba(40,12,4,0.35);overflow:hidden;
+}
+.hero-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;opacity:0.88;}
+.col-far-left  {left:1%;  top:6vh;  width:13vw;}
+.col-mid-left  {left:16%; top:44vh; width:10vw;}
+.col-mid-right {right:15%;top:26vh; width:10vw;}
+.col-far-right {right:1%; top:10vh; width:13vw;}
+.col-bot-left  {left:7%;  top:78vh; width:11vw;}
+.col-bot-right {right:7%; top:72vh; width:11vw;}
+
+/* ─── SECTION BASE ────────────────────────────── */
+section{padding:100px 0;}
+.container{max-width:1160px;margin:0 auto;padding:0 48px;}
+
+/* ─── SECTION LABEL ──────────────────────────── */
+.section-label{
+  font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+}
+
+/* ─── ABOUT ───────────────────────────────────── */
+#about{background:var(--warm-white);}
+.about-row1{
+  display:grid;grid-template-columns:1fr 340px;gap:72px;
+  align-items:start;margin-bottom:80px;
+}
+.about-headline{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);
+  font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:28px;
+}
+.about-body{
+  font-family:'Jost',sans-serif;font-weight:300;font-size:16px;
+  line-height:1.75;color:var(--ink-soft);max-width:540px;
+}
+.about-photo-frame{
+  width:340px;height:440px;border:1px solid var(--border);overflow:hidden;
+  box-shadow:0 16px 56px rgba(40,12,4,0.12);
+}
+.about-photo-frame img{width:100%;height:100%;object-fit:cover;}
+
+/* Interests */
+.interests-row{margin-bottom:80px;}
+.interests-heading{
+  font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:24px;
+}
+.interests-grid{display:flex;flex-wrap:wrap;gap:14px;}
+.interest-card{
+  width:200px;height:200px;border:1px solid var(--border);
+  background:var(--ink);display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;padding-bottom:10px;
+  position:relative;overflow:hidden;
+  transition:transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.interest-card:hover{
+  transform:translateY(-4px);box-shadow:0 12px 32px rgba(40,12,4,0.22);
+}
+.interest-card-bg{display:none;}
+.interest-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  z-index:0;transition:transform 0.6s var(--ease);
+}
+.interest-card:hover img{transform:scale(2.5);}
+.interest-card-label{
+  font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.12em;
+  text-transform:uppercase;color:rgba(255,235,210,0.92);
+  position:relative;z-index:2;text-align:center;
+  background:rgba(40,12,4,0.52);padding:2px 6px;
+}
+
+/* Polaroids */
+.polaroids-heading{
+  font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:28px;
+}
+.polaroids-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:flex-start;}
+.polaroid{
+  background:var(--ink);padding:10px 10px 40px;
+  box-shadow:0 10px 36px rgba(40,12,4,0.18);width:220px;flex-shrink:0;
+}
+.polaroid:nth-child(1){transform:rotate(-2.1deg);}
+.polaroid:nth-child(2){transform:rotate(1.4deg);}
+.polaroid:nth-child(3){transform:rotate(-0.8deg);}
+.polaroid:nth-child(4){transform:rotate(2.2deg);}
+.polaroid:hover{transform:rotate(0deg) scale(1.03);transition:transform 0.4s var(--ease);}
+.polaroid img{width:200px;height:240px;display:block;object-fit:cover;}
+
+/* ─── QUOTE BANNER ────────────────────────────── */
+#quote{
+  background:linear-gradient(135deg, var(--rose) 0%, #f5dfc8 50%, var(--rose) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:80px 48px;text-align:center;
+}
+.quote-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(28px,4vw,54px);font-weight:400;color:var(--ink);
+  line-height:1.3;max-width:900px;margin:0 auto;
+}
+.quote-text .highlight{color:var(--accent);}
+
+/* ─── WORK ────────────────────────────────────── */
+#work{background:var(--warm-white);}
+.work-heading{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,72px);
+  font-weight:400;color:var(--ink);margin-bottom:52px;
+}
+.masonry{display:flex;gap:16px;align-items:flex-start;}
+.masonry-col{display:flex;flex-direction:column;gap:16px;}
+.masonry-col:first-child{flex:1.38;}
+.masonry-col:last-child{flex:1;}
+.work-item{position:relative;overflow:hidden;border:1px solid var(--border);cursor:pointer;}
+.work-item img{
+  display:block;width:100%;aspect-ratio:4/3;object-fit:cover;
+  transition:transform 0.6s var(--ease), filter 0.4s var(--ease);
+}
+.masonry-col:last-child .work-item:first-child img{aspect-ratio:3/4;}
+.work-item:hover img{transform:scale(1.04);filter:blur(4px) brightness(0.6);}
+.work-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(40,12,4,0.78) 0%, rgba(40,12,4,0.25) 60%, transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+  transition:background 0.4s var(--ease);
+}
+.work-item:hover .work-overlay{background:rgba(40,12,4,0.38);}
+.work-cat{
+  font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;
+  transition:color 0.3s var(--ease);
+}
+.work-title{
+  font-family:'Playfair Display',serif;font-size:18px;color:#fff;
+  line-height:1.3;transition:color 0.3s var(--ease);
+}
+.work-item:hover .work-cat{color:#fff;}
+.work-item:hover .work-title{color:var(--gold-light);}
+
+/* ─── BEAUTY SECTION ─────────────────────────── */
+#beauty{
+  background:linear-gradient(160deg, var(--bg-soft) 0%, var(--rose) 40%, #f7e2d0 100%);
+  padding:110px 0;
+}
+.beauty-inner{
+  display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:center;
+}
+.beauty-left{}
+.beauty-label{
+  font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:18px;
+}
+.beauty-heading{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;
+  font-size:clamp(44px,6vw,80px);line-height:0.95;color:var(--ink);
+  margin-bottom:36px;
+}
+.beauty-heading span{color:var(--accent);}
+.beauty-body{
+  font-family:'Jost',sans-serif;font-weight:300;font-size:16px;
+  line-height:1.82;color:var(--ink-soft);max-width:540px;
+  border-left:2px solid var(--gold);padding-left:24px;
+}
+/* Beauty photo — creative tilted frame */
+.beauty-photo-wrap{
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.beauty-photo-outer{
+  position:relative;width:340px;
+}
+.beauty-photo-shadow{
+  position:absolute;
+  top:18px;left:18px;
+  width:100%;height:460px;
+  background:var(--gold);
+  opacity:0.28;
+  border-radius:2px;
+}
+.beauty-photo-frame{
+  position:relative;z-index:2;
+  width:340px;height:460px;
+  border:1px solid var(--border);
+  overflow:hidden;
+  transform:rotate(-2.5deg);
+  box-shadow:0 24px 64px rgba(40,12,4,0.18);
+  transition:transform 0.5s var(--ease);
+}
+.beauty-photo-frame:hover{transform:rotate(0deg) scale(1.02);}
+.beauty-photo-frame img{width:100%;height:100%;object-fit:cover;}
+/* Gold corner accent */
+.beauty-photo-outer::after{
+  content:'';position:absolute;bottom:-14px;right:-14px;z-index:1;
+  width:70px;height:70px;
+  border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+}
+
+/* ─── WHAT I DO ───────────────────────────────── */
+#whatido{
+  background:linear-gradient(160deg, var(--ink) 0%, #5a2810 100%);
+}
+#whatido .section-label{color:var(--muted);}
+.whatido-heading{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,58px);
+  font-weight:400;color:var(--warm-white);margin-bottom:56px;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;border:1px solid rgba(200,150,90,0.2);
+}
+.service-card{
+  border:1px solid rgba(200,150,90,0.15);padding:44px 36px;
+  background:rgba(40,12,4,0.5);transition:background 0.4s var(--ease);
+}
+.service-card:hover{background:rgba(107,58,40,0.5);}
+.service-num{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:24px;
+}
+.service-title{
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:400;
+  color:var(--warm-white);margin-bottom:16px;line-height:1.3;
+}
+.service-body{
+  font-family:'Jost',sans-serif;font-weight:300;font-size:14px;
+  line-height:1.72;color:rgba(232,191,143,0.72);
+}
+.services-grid--two{grid-template-columns:1fr 1fr;}
+.service-bullets{
+  list-style:none;padding:0;margin:0;
+  display:flex;flex-direction:column;gap:20px;
+}
+.service-bullets li{
+  font-family:'Jost',sans-serif;font-weight:300;font-size:14px;
+  line-height:1.7;color:rgba(232,191,143,0.72);
+  padding-left:16px;position:relative;
+}
+.service-bullets li::before{
+  content:'—';position:absolute;left:0;
+  color:var(--gold);font-size:12px;top:1px;
+}
+.service-bullets li strong{
+  display:block;font-weight:500;
+  font-family:'Playfair Display',serif;font-size:15px;
+  color:var(--warm-white);margin-bottom:4px;
+}
+
+/* ─── FOOTER ──────────────────────────────────── */
+footer{
+  background:var(--ink);padding:48px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(200,150,90,0.25);
+}
+.footer-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:36px;color:rgba(255,225,195,0.9);
+}
+.footer-copy{
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:0.14em;color:var(--muted);
+}
+.footer-socials{display:flex;gap:28px;}
+.footer-social-link{
+  font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.14em;
+  text-transform:uppercase;color:rgba(232,191,143,0.85);transition:color 0.3s var(--ease);
+}
+.footer-social-link:hover{color:var(--gold-light);}
+
+/* ─── PARALLAX HEADING ───────────────────────── */
+.parallax-heading{will-change:transform;}
+
+/* ─── MOBILE ──────────────────────────────────── */
+@media(max-width:768px){
+  nav{padding:18px 24px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .drawer{display:flex;}
+  .container{padding:0 24px;}
+  section{padding:72px 0;}
+
+  .about-row1{grid-template-columns:1fr;gap:40px;}
+  .about-photo-frame{width:100%;height:300px;}
+
+  .beauty-inner{grid-template-columns:1fr;gap:48px;}
+  .beauty-photo-outer{width:100%;}
+  .beauty-photo-frame{width:100%;height:300px;transform:rotate(-1.5deg);}
+
+  .polaroids-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .polaroid{width:100%;}
+  .polaroid img{width:100%;height:auto;aspect-ratio:4/5;}
+
+  .masonry{flex-direction:column;}
+  .masonry-col{flex:1;width:100%;}
+  .masonry-col:last-child .work-item:first-child img{aspect-ratio:4/3;}
+
+  .services-grid,.services-grid--two{grid-template-columns:1fr;}
+
+  footer{flex-direction:column;gap:20px;text-align:center;padding:40px 24px;}
+
+  .col-mid-left,.col-mid-right,.col-bot-left,.col-bot-right{display:none;}
+  .hero-name{font-size:clamp(72px,18vw,110px);}
+  .quote-text{font-size:clamp(22px,5.5vw,34px);}
+  .beauty-heading{font-size:clamp(36px,8vw,56px);}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─────────────────────────────── -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">Palak Mehta</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">My L'Oreal Twin</a></li>
+    <li><a href="#whatido">My Edges</a></li>
+    <li><a href="#beauty">Beauty to Me</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<nav class="drawer" id="drawer">
+  <button class="drawer-close" id="drawer-close">✕</button>
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#work" class="drawer-link">My L'Oreal Twin</a>
+  <a href="#whatido" class="drawer-link">My Edges</a>
+  <a href="#beauty" class="drawer-link">Beauty to Me</a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-col col-far-left" data-speed="0.28">
+    <div class="hero-frame"><img src="hero1.jpg" alt=""/></div>
+    <div class="hero-frame"><img src="hero2.jpg" alt=""/></div>
+  </div>
+  <div class="hero-col col-mid-left" data-speed="0.52">
+    <div class="hero-frame"><img src="hero3.jpg" alt=""/></div>
+  </div>
+  <div class="hero-col col-mid-right" data-speed="0.44">
+    <div class="hero-frame"><img src="hero4.jpg" alt=""/></div>
+  </div>
+  <div class="hero-col col-far-right" data-speed="0.22">
+    <div class="hero-frame"><img src="hero5.jpg" alt=""/></div>
+    <div class="hero-frame"><img src="hero6.jpg" alt=""/></div>
+  </div>
+  <div class="hero-col col-bot-left" data-speed="0.82">
+    <div class="hero-frame"><img src="hero7.jpg" alt=""/></div>
+  </div>
+  <div class="hero-col col-bot-right" data-speed="0.72">
+    <div class="hero-frame"><img src="hero8.jpg" alt=""/></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-hi">Hi, I'm</span>
+    <h1 class="hero-name">Palak</h1>
+    <p class="hero-sub">Dance Floor Enthusiast · Skincare Connoisseur · Rom-Com Obsessed</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-filled">My L'Oreal Twin</a>
+      <a href="#beauty" class="btn-ghost">Beauty to Me →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-row1 reveal">
+      <div class="about-left">
+        <p class="section-label">About Me</p>
+        <h2 class="about-headline parallax-heading">
+          Driven by curiosity, ambition, and the pursuit of building something <em>bigger than myself.</em>
+        </h2>
+        <p class="about-body">
+          Curious by nature and a people person at heart, I value strong ideas, genuine connections and staying loyal to what I believe in. I have a good eye for what works whether it's a brand, a design or a business idea and I love pairing that instinct with strategic thinking and an almost obsessive attention to detail. From building my own jewellery venture to working across a startup and managing beauty brands at Nykaa, I've learnt to turn that instinct into ideas, strategies and execution that create real impact. The fuel behind it all? Caffeine, house music and a mind that rarely switches off.
+        </p>
+      </div>
+      <div class="about-photo-frame">
+        <img src="portrait.jpg" alt="Palak Mehta"/>
+      </div>
+    </div>
+
+    <div class="interests-row reveal">
+      <p class="interests-heading">Interests</p>
+      <div class="interests-grid">
+        <div class="interest-card">
+          <img src="interest1.jpg" alt="F1"/>
+          <div class="interest-card-bg"></div>
+          <span class="interest-card-label">F1</span>
+        </div>
+        <div class="interest-card">
+          <img src="interest2.jpg" alt="House Music"/>
+          <div class="interest-card-bg"></div>
+          <span class="interest-card-label">House Music</span>
+        </div>
+        <div class="interest-card">
+          <img src="interest3.jpg" alt="Garba"/>
+          <div class="interest-card-bg"></div>
+          <span class="interest-card-label">Garba</span>
+        </div>
+        <div class="interest-card">
+          <img src="interest4.jpg" alt="Working Out"/>
+          <div class="interest-card-bg"></div>
+          <span class="interest-card-label">Working Out</span>
+        </div>
+        <div class="interest-card">
+          <img src="interest5.jpg" alt="Styling"/>
+          <div class="interest-card-bg"></div>
+          <span class="interest-card-label">Styling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="polaroids-row">
+      <p class="polaroids-heading">A Peek At My Life</p>
+      <div class="polaroids-grid">
+        <div class="polaroid reveal"><img src="life1.jpg" alt=""/></div>
+        <div class="polaroid reveal"><img src="life2.jpg" alt=""/></div>
+        <div class="polaroid reveal"><img src="life3.jpg" alt=""/></div>
+        <div class="polaroid reveal"><img src="life4.jpg" alt=""/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUOTE BANNER ─────────────────────────────── -->
+<section id="quote">
+  <p class="quote-text">
+    "I've always chased the <span class="highlight">next</span> best thing for me."
+  </p>
+</section>
+
+<!-- ─── WORK / L'OREAL TWIN ───────────────────────── -->
+<section id="work">
+  <div class="container">
+    <h2 class="work-heading reveal">If I Were a <em>L'Oréal Brand…</em></h2>
+    <div class="masonry reveal">
+      <div class="masonry-col">
+        <div class="work-item">
+          <img src="work3.jpg" alt=""/>
+          <div class="work-overlay">
+            <p class="work-cat">Precision</p>
+            <p class="work-title">Sees the details others miss and knows when they matter.</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <img src="work1.jpg" alt=""/>
+          <div class="work-overlay">
+            <p class="work-cat">People First</p>
+            <p class="work-title">Understands people closely, then builds with them in mind.</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-col">
+        <div class="work-item">
+          <img src="work2.jpg" alt=""/>
+          <div class="work-overlay">
+            <p class="work-cat">Curiosity</p>
+            <p class="work-title">Digs deeper before deciding what deserves to be built.</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <img src="work4.jpg" alt=""/>
+          <div class="work-overlay">
+            <p class="work-cat">Performance</p>
+            <p class="work-title">Turns ambition into outcomes that actually move the needle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT I DO / MY EDGES ──────────────────────── -->
+<section id="whatido">
+  <div class="container">
+    <h2 class="whatido-heading reveal">The Good, The Bad <em>&</em> The Me</h2>
+    <div class="services-grid services-grid--two">
+      <div class="service-card reveal">
+        <h3 class="service-title">Her Strengths</h3>
+        <ul class="service-bullets">
+          <li><strong>Opportunity Spotter</strong><br/>I naturally look for what could be bigger, better or built differently.</li>
+          <li><strong>Fast Learner, Faster Adapter</strong><br/>I'm comfortable entering unfamiliar territory and figuring things out as I go.</li>
+          <li><strong>Resourceful by Default</strong><br/>I'm good at making things happen with what's available, rather than waiting for perfect conditions.</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <h3 class="service-title">Her Weaknesses</h3>
+        <ul class="service-bullets">
+          <li><strong>One More Thing</strong><br/>Sometimes I don't know when to stop tweaking.</li>
+          <li><strong>Independence Trap</strong><br/>I can default to "I'll figure it out" when collaboration would be smarter.</li>
+          <li><strong>Emotional Investment</strong><br/>I care enough to take things personally before I learn from them.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BEAUTY, ACCORDING TO ME ───────────────────── -->
+<section id="beauty">
+  <div class="container">
+    <div class="beauty-inner">
+      <div class="beauty-left reveal">
+        <p class="beauty-label">A Personal Note</p>
+        <h2 class="beauty-heading">Beauty,<br/><span>According</span><br/>to Me</h2>
+        <p class="beauty-body">
+          To me, beauty is the freedom to discover who you are, experiment with who you could be and eventually become unapologetically yourself. It can be a five-minute skincare ritual, a comfort song you keep coming back to, a movie that makes you feel understood or simply wearing something that gives you confidence. I see beauty as the intersection of self-expression and self-belief the little things that help us understand ourselves a little better. And that is what makes beauty so powerful to me: it doesn't just change how we look, it can change how we feel, how we see ourselves and ultimately how boldly we show up in the world.
+        </p>
+      </div>
+      <div class="beauty-photo-wrap reveal">
+        <div class="beauty-photo-outer">
+          <div class="beauty-photo-shadow"></div>
+          <div class="beauty-photo-frame">
+            <img src="beauty.jpg" alt="Beauty, According to Me"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────── -->
+<footer>
+  <span class="footer-name">Palak Mehta</span>
+  <span class="footer-copy">© 2026 — All rights reserved</span>
+  <div class="footer-socials">
+    <a href="https://instagram.com/pallls_mehta" target="_blank" class="footer-social-link">Instagram</a>
+    <a href="https://www.linkedin.com/in/palak-mehta-b41a7821a" target="_blank" class="footer-social-link">LinkedIn</a>
+    <a href="mailto:palak.mehta2@sdabocconiasiacenter.com" class="footer-social-link">Email</a>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ────────────────────────────────── -->
+<script>
+// ── Hamburger / Drawer ──────────────────────────
+const hamburger = document.getElementById('hamburger');
+const drawer = document.getElementById('drawer');
+const drawerOverlay = document.getElementById('drawer-overlay');
+const drawerClose = document.getElementById('drawer-close');
+function openDrawer(){
+  drawer.classList.add('open');
+  drawerOverlay.style.display='block';
+  requestAnimationFrame(()=>drawerOverlay.classList.add('show'));
+}
+function closeDrawer(){
+  drawer.classList.remove('open');
+  drawerOverlay.classList.remove('show');
+  setTimeout(()=>drawerOverlay.style.display='none',300);
+}
+hamburger.addEventListener('click',openDrawer);
+drawerClose.addEventListener('click',closeDrawer);
+drawerOverlay.addEventListener('click',closeDrawer);
+document.querySelectorAll('.drawer-link').forEach(l=>l.addEventListener('click',closeDrawer));
+
+// ── Scroll Reveal ────────
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+// ── Hero parallax columns + scroll fade ─────────
+const heroCols = document.querySelectorAll('.hero-col');
+const heroSection = document.getElementById('hero');
+function updateHeroScroll(){
+  const scrollY = window.scrollY;
+  const heroH = heroSection.offsetHeight;
+  heroCols.forEach(col=>{
+    const speed = parseFloat(col.dataset.speed)||0.3;
+    col.style.transform = `translateY(${-scrollY * speed}px)`;
+  });
+  const fadeProgress = Math.min(1, scrollY / (heroH * 0.6));
+  document.documentElement.style.setProperty('--hero-fade', fadeProgress);
+}
+window.addEventListener('scroll', updateHeroScroll, {passive:true});
+
+// ── Parallax headings ───────────────
+const parallaxHeadings = document.querySelectorAll('.parallax-heading');
+let ticking = false;
+function updateParallax(){
+  parallaxHeadings.forEach(el=>{
+    const rect = el.getBoundingClientRect();
+    const viewCentre = window.innerHeight / 2;
+    const elCentre = rect.top + rect.height / 2;
+    const dist = elCentre - viewCentre;
+    el.style.transform = `translateY(${dist * 0.04}px)`;
+  });
+  ticking = false;
+}
+window.addEventListener('scroll',()=>{
+  if(!ticking){requestAnimationFrame(updateParallax);ticking=true;}
+},{passive:true});
+updateParallax();
+</script>
+</body>
+</html>
